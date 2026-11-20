@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560" preserveAspectRatio="xMidYMid meet" role="img">
+  <title>Blob pool, provider records, and local pins</title>
+  <desc>One blob pool is keyed only by hash. Provider records point at a hash and keep the publisher URL. Pins under local/app are private, are not downloaded, and are read before the provider key. The publish lock covers one hash and only the rename into the pool.</desc>
+  <style>
+    :root {
+      --themed-svg-asset-cache-color-canvas: #f4f1ea;
+      --themed-svg-asset-cache-color-surface-primary: #fffdf8;
+      --themed-svg-asset-cache-color-surface-secondary: #f3e6c8;
+      --themed-svg-asset-cache-color-text-primary: #1c1915;
+      --themed-svg-asset-cache-color-text-muted: #5c564c;
+      --themed-svg-asset-cache-color-border-primary: #8a8175;
+      --themed-svg-asset-cache-color-edge: #1f4e3d;
+      --themed-svg-asset-cache-color-accent-primary: #1f4e3d;
+      --themed-svg-asset-cache-color-accent-on-primary: #f7f3ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --themed-svg-asset-cache-color-canvas: #1a1916;
+        --themed-svg-asset-cache-color-surface-primary: #2a2722;
+        --themed-svg-asset-cache-color-surface-secondary: #3a3224;
+        --themed-svg-asset-cache-color-text-primary: #f6f1e7;
+        --themed-svg-asset-cache-color-text-muted: #c9bfb0;
+        --themed-svg-asset-cache-color-border-primary: #a89880;
+        --themed-svg-asset-cache-color-edge: #d7c4a3;
+        --themed-svg-asset-cache-color-accent-primary: #d7c4a3;
+        --themed-svg-asset-cache-color-accent-on-primary: #1c1915;
+      }
+    }
+    text { font-family: "Segoe UI", system-ui, sans-serif; }
+  </style>
+  <rect x="0" y="0" width="1080" height="560" fill="var(--themed-svg-asset-cache-color-canvas, #f4f1ea)"/>
+  <text x="40" y="42" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="22" font-weight="650">One store, three kinds of name</text>
+  <text x="40" y="68" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">Lookup reads the pin, then the provider record. The record names a hash in the pool.</text>
+
+  <rect x="30" y="92" width="320" height="280" rx="12" fill="var(--themed-svg-asset-cache-color-surface-primary, #fffdf8)" stroke="var(--themed-svg-asset-cache-color-border-primary, #8a8175)" stroke-width="2"/>
+  <rect x="30" y="92" width="320" height="42" rx="12" fill="var(--themed-svg-asset-cache-color-accent-primary, #1f4e3d)"/>
+  <rect x="30" y="118" width="320" height="16" fill="var(--themed-svg-asset-cache-color-accent-primary, #1f4e3d)"/>
+  <text x="46" y="120" fill="var(--themed-svg-asset-cache-color-accent-on-primary, #f7f3ea)" font-size="18" font-weight="650">Blob pool</text>
+  <text x="46" y="168" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">Keyed only by the hash.</text>
+  <text x="46" y="196" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">Readers of a finished blob</text>
+  <text x="46" y="220" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">take no lock.</text>
+  <text x="46" y="256" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">A second publisher of the</text>
+  <text x="46" y="278" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">same hash keeps the first file.</text>
+  <text x="46" y="310" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">A different hash is not blocked.</text>
+
+  <rect x="380" y="92" width="320" height="280" rx="12" fill="var(--themed-svg-asset-cache-color-surface-primary, #fffdf8)" stroke="var(--themed-svg-asset-cache-color-border-primary, #8a8175)" stroke-width="2"/>
+  <rect x="380" y="92" width="320" height="42" rx="12" fill="var(--themed-svg-asset-cache-color-accent-primary, #1f4e3d)"/>
+  <rect x="380" y="118" width="320" height="16" fill="var(--themed-svg-asset-cache-color-accent-primary, #1f4e3d)"/>
+  <text x="396" y="120" fill="var(--themed-svg-asset-cache-color-accent-on-primary, #f7f3ea)" font-size="18" font-weight="650">Provider records</text>
+  <text x="396" y="168" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="15">devcentr.org / grammars /</text>
+  <text x="396" y="190" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="15">asciidoc / 1.2 / url</text>
+  <text x="396" y="226" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">points at a blob hash.</text>
+  <text x="396" y="262" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">The authority URL stays</text>
+  <text x="396" y="284" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">the publisher. A public fork</text>
+  <text x="396" y="306" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">is a new provider name.</text>
+
+  <rect x="730" y="92" width="320" height="280" rx="12" fill="var(--themed-svg-asset-cache-color-surface-secondary, #f3e6c8)" stroke="var(--themed-svg-asset-cache-color-edge, #1f4e3d)" stroke-width="2"/>
+  <rect x="730" y="92" width="320" height="42" rx="12" fill="var(--themed-svg-asset-cache-color-accent-primary, #1f4e3d)"/>
+  <rect x="730" y="118" width="320" height="16" fill="var(--themed-svg-asset-cache-color-accent-primary, #1f4e3d)"/>
+  <text x="746" y="120" fill="var(--themed-svg-asset-cache-color-accent-on-primary, #f7f3ea)" font-size="18" font-weight="650">local/&lt;app&gt; pins</text>
+  <text x="746" y="168" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">Private to one app.</text>
+  <text x="746" y="200" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">Never filled from the network.</text>
+  <text x="746" y="232" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">Other apps do not read them.</text>
+  <text x="746" y="272" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">Lookup order: the app pin,</text>
+  <text x="746" y="294" fill="var(--themed-svg-asset-cache-color-text-muted, #5c564c)" font-size="15">then the provider key.</text>
+
+  <rect x="30" y="400" width="1020" height="124" rx="12" fill="var(--themed-svg-asset-cache-color-surface-primary, #fffdf8)" stroke="var(--themed-svg-asset-cache-color-edge, #1f4e3d)" stroke-width="2"/>
+  <text x="46" y="434" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="18" font-weight="650">Lock rule</text>
+  <text x="46" y="464" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">The publish lock is one hash, and only while that file is renamed into the pool.</text>
+  <text x="46" y="490" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">A catalog write locks one record, not the store. v1 does not prune, so get and put</text>
+  <text x="46" y="512" fill="var(--themed-svg-asset-cache-color-text-primary, #1c1915)" font-size="16">do not take a whole-store lock.</text>
+</svg>

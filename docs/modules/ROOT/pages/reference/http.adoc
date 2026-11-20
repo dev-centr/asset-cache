@@ -1,0 +1,78 @@
+= HTTP interface
+:description: Blobs by hash and records by provider key. The service says when it is a cache and when it is the publisher.
+:page-audience: Developers
+:page-usage-context: Protocol reference on the in-repo docs
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-11-20
+:page-keywords: HTTP, asset cache, authority URL
+:page-diataxis: reference
+
+Developers call two operations: blobs by hash, and records by provider key. The same paths exist on a publisher and on an intermediary. The headers say which one answered.
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+== Identity
+
+`GET /v1/identity`
+
+The JSON field `identifiesAs` is `cache` for an intermediary and `authority` for a process that only publishes. `publishes` lists domains this process is the authority for. `note` states that the publisher at the record's authority URL is the source, that a client may skip this process, and that this is not a Nix binary cache.
+
+Every response also sends:
+
+[cols="1,2"]
+|===
+| Header | Value
+
+| `X-Asset-Cache-Role`
+| `cache` or `authority` for this response.
+
+| `X-Asset-Cache-Protocol`
+| `devcentr.org/asset-cache/v1`
+
+| `X-Asset-Cache-Authority`
+| The record's authority URL, when the response is about a record or a role file. The intermediary copies it. It does not replace it with its own URL.
+|===
+
+A path may also be prefixed with `/.well-known/asset-cache`.
+
+== Records
+
+[source,text]
+----
+GET /v1/records/{provider}/{catalog}/{name}/{version}/{role}
+PUT /v1/records/{provider}/{catalog}/{name}/{version}/{role}
+GET /v1/records/{provider}/{catalog}/{name}/{version}/{role}/content
+----
+
+The record JSON keeps `hash`, `authority`, `mediaType`, `role`, and a `metadata` object. `metadata` is opaque. The example grammar record puts `spec` and `referenceImplementation` there.
+
+`GET .../content` returns the whole role file the record points at. That is the package member. v1 does not open archives and does not parse the file.
+
+On a miss, an intermediary fetches `{publisher}/v1/records/...`, stores the record, and serves it with `X-Asset-Cache-Role: cache`. If this process publishes that provider, a miss is a 404. It does not invent a record.
+
+A `PUT` to an intermediary must already include `authority`. A publisher may fill `authority` with its own URL for that key, because it is the authority for that namespace.
+
+== Blobs
+
+[source,text]
+----
+GET /v1/blobs/{sha256}
+PUT /v1/blobs/{sha256}
+----
+
+The body is the bytes. The intermediary fetches them from the base of the authority URL, which the client sends in `X-Asset-Cache-Authority`. It stores the blob only when the SHA-256 matches the hash in the URL. A mismatch is a 502 and the bytes are not stored.
+
+`PUT` is rejected unless the body hashes to the URL hash.
+
+== Hop
+
+A library client tries the user store, then the optional system store, then the configured intermediary, then the publisher. The intermediary hop is omitted when no intermediary is set, or when the read is direct.

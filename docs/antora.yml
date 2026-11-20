@@ -1,0 +1,6 @@
+name: asset-cache
+title: Asset cache
+version: '0.1'
+nav:
+- modules/ROOT/nav.adoc
+start_page: ROOT:index.adoc

@@ -1,0 +1,81 @@
+= Keys and locks
+:description: Provider keys, the shared blob pool, private pins, and the per-hash publish lock.
+:page-audience: Developers
+:page-usage-context: Explanation on the in-repo docs
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-11-20
+:page-keywords: blob pool, provider key, pin, lock
+:page-diataxis: explanation
+
+Developers name a shared asset by the publisher domain, then the catalog, the package, the version, and the role. The bytes live once, under their hash. This page is that layout, and the rule for who waits on a lock.
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+== The picture
+
+The diagram is hand-authored. The standalone file adapts to light and dark. The host file is the same picture with theme variables for a page that inlines it.
+
+image::keys-and-locks.standalone.svg[Blob pool, provider records, and local app pins, opts=inline]
+
+== Provider key
+
+[source,text]
+----
+devcentr.org / grammars / asciidoc / 1.2 / url
+----
+
+|===
+| Part | Example | What it is
+
+| provider
+| `devcentr.org`
+| The publisher domain. DNS is why this name is safe to share across machines.
+
+| catalog
+| `grammars`
+| The kind of package. A catalog does not get its own database.
+
+| name
+| `asciidoc`
+| The package.
+
+| version
+| `1.2`
+| The package version.
+
+| role
+| `url`
+| One file in the package. The cache does not parse the file.
+|===
+
+A calling app does not get its own copy of that key. Every app reads the same provider record.
+
+== Pins
+
+A private override is `local/<app>/...`, for example `local/my-editor/devcentr.org/grammars/asciidoc/1.2/url`. Lookup reads the pin for the app you named, then the provider key. The pin is never filled from the network. Another app does not read it.
+
+== Blob pool
+
+Blobs are files named by the SHA-256 of their bytes. The pool is global inside the store. Two records may point at the same hash.
+
+Readers of a finished blob take no lock. A missing blob is written to a temp file with no lock held. A short lock on that hash alone then renames the temp file into the pool. On Windows the lock is an exclusive lock file for that hash, and the rename does not replace a file that is already there. The second writer of the same hash loses and uses the published blob. A different hash uses a different lock file, so it is not blocked.
+
+A catalog write locks that one record, not the store. A whole-store lock would be for maintenance. v1 does not prune, so get and put never take it.
+
+== Where a read looks
+
+. User store.
+. Optional system store. This layer is read-only. It is used only when configured. See xref:environment-variables.adoc[Environment variables].
+. The intermediary, if one is configured and this read is not `--direct`.
+. The publisher, using the authority URL on the record, or the publisher base for that domain.
+
+A hit in the system store is copied into the user store as-is, including the authority URL. The system directory is not written.

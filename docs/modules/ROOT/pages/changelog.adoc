@@ -1,0 +1,31 @@
+= Changelog
+:toclevels: 3
+:page-audience: Maintainers
+:page-usage-context: Timeline of asset-cache releases
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-11-20
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+== 2026-11-20
+
+First version of the shared pull-through cache.
+
+=== Shared pull-through cache
+
+* One user-wide store for blobs and provider records, plus an optional read-only system layer.
+* The publisher stays the authority. An intermediary stores copies, keeps the authority URL, and can be skipped.
+* Catalogs use the same store. The example is the `url` role of an AsciiDoc grammar package. Nothing in the cache parses it.
+* v1 does not prune, and get does not take a whole-store lock.
+* The DUB package name is `asset-cache` on code.dlang.org. This version is not submitted to the registry.
+* Installers (MSI, winget, Homebrew, deb, rpm) are not in this version. Build the command with `dub build --config=cli`.
+* Detail: xref:changelog-details/2026-11-20 - shared asset cache.adoc[Shared pull-through cache].

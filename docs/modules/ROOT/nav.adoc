@@ -1,0 +1,7 @@
+* xref:index.adoc[Asset cache]
+* xref:how-to/use-the-cache.adoc[Use the cache]
+* xref:explanation/authority-and-intermediary.adoc[The publisher as authority]
+* xref:explanation/keys-and-locks.adoc[Keys and locks]
+* xref:reference/http.adoc[HTTP interface]
+* xref:environment-variables.adoc[Environment variables]
+* xref:changelog.adoc[Changelog]

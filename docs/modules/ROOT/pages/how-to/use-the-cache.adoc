@@ -1,0 +1,125 @@
+= Use the cache
+:description: Store a blob, attach a provider record, and read it back from the user-wide cache.
+:page-audience: Developers
+:page-usage-context: How-to on the in-repo docs
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-11-20
+:page-keywords: asset cache, CLI, grammar package
+:page-diataxis: how-to
+
+Developers put a file in the shared cache, then a record that names the publisher. This page is that first path. The provider in the key is the site that publishes the asset, not the app that reads it.
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+== Build the command
+
+From a clone of this repository:
+
+[source,powershell]
+----
+dub build --config=cli --compiler=ldc2
+.\bin\asset-cache.exe help
+----
+
+`help` prints what the cache stores, then the first commands. `version` prints `asset-cache 0.1.0` and the build id. `doctor` prints the store path and whether an intermediary is set.
+
+The default store on Windows is `%LOCALAPPDATA%\dev-centr\asset-cache`. The command and the library open that same directory.
+
+== Store the example grammar role
+
+A grammar package is a directory of role files. One file is one role. This repository includes the `url` role of an AsciiDoc grammar package. The cache does not parse it.
+
+[source,text]
+----
+examples/grammars/asciidoc/1.2/url
+examples/grammars/asciidoc/1.2/url.record.json
+----
+
+The key is `devcentr.org / grammars / asciidoc / 1.2 / url`.
+
+[source,powershell]
+----
+.\bin\asset-cache.exe put blob examples/grammars/asciidoc/1.2/url
+.\bin\asset-cache.exe put record devcentr.org grammars asciidoc 1.2 url `
+  --file examples/grammars/asciidoc/1.2/url `
+  --authority https://devcentr.org/.well-known/asset-cache/v1/records/grammars/asciidoc/1.2/url `
+  --media-type text/plain `
+  --meta spec=https://docs.asciidoctor.org/asciidoc/latest/ `
+  --meta referenceImplementation=https://github.com/asciidoctor/asciidoctor
+.\bin\asset-cache.exe show devcentr.org grammars asciidoc 1.2 url
+----
+
+`put blob` prints a `sha256:` hash. `show` prints that hash and the authority URL you passed. The spec link and the reference-implementation link sit in `metadata`. The cache stores them and does not interpret them.
+
+`get` writes the role file to the terminal. Add `--out path` to save it.
+
+== Pin a private override
+
+[source,powershell]
+----
+.\bin\asset-cache.exe pin my-editor devcentr.org grammars asciidoc 1.2 url --file .\url.txt
+.\bin\asset-cache.exe show devcentr.org grammars asciidoc 1.2 url --app my-editor
+----
+
+The pin lives at `local/my-editor/...`. It is not downloaded, and another app does not see it. Without `--app`, `show` reads the provider record.
+
+== Skip the intermediary
+
+If `config.sdl` sets `intermediary`, add `--direct` to ask the publisher instead:
+
+[source,powershell]
+----
+.\bin\asset-cache.exe show devcentr.org grammars asciidoc 1.2 url --direct
+----
+
+Leave `intermediary` unset and every lookup already goes to the publisher after the local stores. See xref:explanation/authority-and-intermediary.adoc[The publisher as authority].
+
+== Run a cache in this window
+
+[source,powershell]
+----
+.\bin\asset-cache.exe serve --listen 127.0.0.1:8787
+----
+
+The process stays in this window. Stop it with Ctrl+C. It is not a background service. Add `--publish devcentr.org` only for a domain this process actually publishes. Other domains are copies.
+
+== Config file
+
+Optional file: `%LOCALAPPDATA%\dev-centr\asset-cache\config.sdl`
+
+[source,sdl]
+----
+systemStore "D:\\cache\\asset-cache-system"
+intermediary "http://127.0.0.1:8787"
+publisher "example.test" "http://127.0.0.1:9"
+----
+
+`systemStore` is read-only. Unknown keys are printed, not applied. Names for environment overrides are in xref:environment-variables.adoc[Environment variables].
+
+== Exit codes
+
+[cols="1,3"]
+|===
+| Code | Meaning
+
+| 0
+| The command worked.
+
+| 2
+| The command line was wrong. Run `asset-cache help`.
+
+| 3
+| The record or the blob is not in the stores, and the publisher does not have it.
+
+| 4
+| The network failed, or the bytes did not match the hash. Nothing bad was stored.
+|===

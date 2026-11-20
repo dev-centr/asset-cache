@@ -1,0 +1,31 @@
+= Asset cache
+:description: A shared pull-through cache for blobs and catalog records. The publisher stays the authority.
+:page-audience: Developers
+:page-usage-context: Component home for the asset-cache docs
+:page-context-surface: component-home
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-11-20
+:page-keywords: asset cache, pull-through cache, catalog
+:page-diataxis: explanation
+
+Developers share one store for files their native apps download. The store is user-wide. Catalogs, including a grammar package, are records in that store. They do not get a second database.
+
+The publisher of a record is the authority. A Dev-Centr intermediary may store a copy and serve it. The copy still names the publisher. You can skip the intermediary and ask the publisher directly.
+
+== Start here
+
+* xref:how-to/use-the-cache.adoc[Use the cache] for the first commands.
+* xref:explanation/authority-and-intermediary.adoc[The publisher as authority] for why the cache is not the source.
+* xref:explanation/keys-and-locks.adoc[Keys and locks] for the blob pool, provider keys, pins, and the lock rule.
+
+The command-line help is `asset-cache help`. The library and the command use the same store.
+
+ifndef::page-context-active[]
+[.page-context.page-context-footer]
+****
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]

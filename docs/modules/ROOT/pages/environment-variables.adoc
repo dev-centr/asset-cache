@@ -1,0 +1,46 @@
+= Environment variables
+:description: Names for the asset-cache store, the optional system layer, and the intermediary. Values are not listed here.
+:page-audience: Developers
+:page-usage-context: Name-only environment registry
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-11-20
+:page-keywords: environment variables, asset cache
+:page-diataxis: reference
+
+Developers can point the command at a store or an intermediary without editing `config.sdl`. These are names only. Do not commit values.
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+[cols="2,3,1,2,3",options="header"]
+|===
+| Variable | Purpose | Required | If unset | Source
+
+| `ASSET_CACHE_STORE`
+| Directory of the user-wide store.
+| No
+| Windows uses `%LOCALAPPDATA%\dev-centr\asset-cache`. Other systems use `$XDG_CACHE_HOME/dev-centr/asset-cache` or `~/.cache/dev-centr/asset-cache`.
+| Set in the shell or in CI for a temporary store. Not a secret.
+
+| `ASSET_CACHE_SYSTEM`
+| Directory of the optional read-only system layer.
+| No
+| The system hop is skipped.
+| A machine image or an admin-provided cache directory. The process never writes it.
+
+| `ASSET_CACHE_INTERMEDIARY`
+| Base URL of a cache that fetches publishers on a miss.
+| No
+| Lookups go from the local stores to the publisher.
+| The host that runs `asset-cache serve`, or another deployment of this protocol. The value is a URL, not a token.
+|===
+
+Flags on one command override these. `--direct` skips the intermediary even when the variable is set. `--store` chooses the user store for one command.

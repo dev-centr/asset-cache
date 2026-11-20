@@ -1,0 +1,30 @@
+= 2026-11-20
+:hide-page:
+:navtree-parent: changelog.adoc
+:page-audience: Maintainers
+:page-usage-context: Changelog detail for the first asset-cache release
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-11-20
+
+== Shared pull-through cache
+
+Native apps share one cache. The blob pool is keyed only by SHA-256. Catalog records are keyed by the publisher domain, the catalog, the package name, the version, and the role. A grammar package is the first catalog: `examples/grammars/asciidoc/1.2/url` is one role file, and the record beside it points at the AsciiDoc spec and the Asciidoctor reference implementation. The cache does not parse that file.
+
+Lookup order is the app pin at `local/<app>/...`, then the provider key. Pins are not downloaded and are not visible to other apps. After the user store, a configured system directory is read-only. Then an optional intermediary. Then the publisher. `--direct` skips the intermediary.
+
+The HTTP service answers blobs by hash and records by provider key. `GET /v1/identity` identifies a cache, lists domains the process actually publishes, and states that the publisher remains the authority. This is not a Nix binary cache: clients do not treat the intermediary as the source. A hash mismatch is rejected and not stored.
+
+The publish step holds one lock file per hash and renames a finished temp file into the pool. Readers of a finished blob take no lock. A different hash is not blocked. Record writes lock that record only. v1 has no prune, so there is no whole-store lock on the get path.
+
+The library and `asset-cache` use the same store. Help text lives in `help/help.sdl` and is rendered by prohelp. The DUB name `asset-cache` is recorded for code.dlang.org and is not published in this version. OS installers are not in this version.
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]

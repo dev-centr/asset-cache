@@ -1,0 +1,47 @@
+= The publisher as authority
+:description: The publisher site is the source of a record. A Dev-Centr intermediary only stores a copy and can be skipped.
+:page-audience: Developers
+:page-usage-context: Explanation on the in-repo docs
+:page-orig-author: Ryan Johnson
+:page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
+:page-last-edited: 2026-11-20
+:page-keywords: authority, intermediary, Nix, pull-through cache
+:page-diataxis: explanation
+
+Developers need to know who is allowed to define a record. The publisher is that party. A cache that sits in front of the publisher stores bytes and records so the next read can be local. It does not become the publisher.
+
+ifndef::page-context-active[]
+[.page-context.page-context-lead]
+****
+Audience role:: {page-audience}
+Original author:: {page-orig-author}
+Latest contributor:: {page-last-author}
+Last updated:: {page-last-edited}
+****
+endif::[]
+
+== Two different jobs
+
+The *authority* is the publisher of a namespace. For `devcentr.org / grammars / asciidoc / 1.2 / url`, the authority is the host that publishes the `devcentr.org` namespace. The record keeps that publisher's URL in `authority`. Dev-Centr is the authority only for namespaces it actually publishes, which means its own domain.
+
+The *intermediary* is a cache. On a miss it fetches the publisher, checks the blob hash, stores the bytes and the record, and serves them. The served record still carries the publisher URL. Response header `X-Asset-Cache-Role` is `cache`. `GET /v1/identity` says the process identifies as a cache, and it says this is not a Nix binary cache.
+
+A client may use the intermediary or skip it. `--direct`, or an empty `intermediary` setting, means the client asks the publisher after the local stores. The library does the same hop: user store, optional system store, intermediary if configured, then the authority.
+
+== What the cache must not do
+
+The intermediary must not rewrite a provider namespace as if Dev-Centr had created it. A request for `example.test / grammars / ...` stays that provider. If the publisher's record has an authority URL, the cache stores and returns that URL unchanged. If the record has no authority URL, the cache refuses it instead of inserting its own address.
+
+A public fork is a new provider name. It may point at the same blob hash. The bytes can be shared. The name cannot.
+
+== How this differs from Nix
+
+In Nix, the binary cache is the place clients treat as the source. They substitute from the cache. The cache is the authority for what they install.
+
+Here the publisher site is the source. The Dev-Centr service stores copies and can be skipped. The identity payload states that in the protocol, not only in this page: the cache is not the source.
+
+== A grammar package is a catalog, not a parser
+
+Catalogs ride on the same store. The motivating catalog is a grammar package: one directory, one file per role, one record per role. The example role is `url` for AsciiDoc 1.2. Its metadata holds the spec URL and the reference-implementation URL. No grammar is parsed, and no second database is opened for that catalog.
+
+See xref:explanation/keys-and-locks.adoc[Keys and locks] for the shape of the key, and xref:reference/http.adoc[HTTP interface] for the two remote operations.
