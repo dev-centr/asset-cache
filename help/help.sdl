@@ -1,0 +1,53 @@
+command "asset-cache" {
+	summary "Shared cache for files any native app can reuse"
+	description "One store keeps blobs by hash and catalog records by the publisher domain. The publisher is the authority. An intermediary, when you set one, only stores a copy. Pins under local/<app> stay on this machine and are not downloaded. First: asset-cache put blob examples/grammars/asciidoc/1.2/url (prints a sha256 hash). Then: asset-cache show devcentr.org grammars asciidoc 1.2 url (prints the key and the authority URL). More commands: asset-cache ?:start"
+	homepage "https://github.com/dev-centr/asset-cache"
+	docs "https://github.com/dev-centr/asset-cache/blob/main/docs/modules/ROOT/pages/explanation/authority-and-intermediary.adoc"
+	issues "https://github.com/dev-centr/asset-cache/issues"
+
+	section "start" {
+		summary "Try this first"
+		inline true
+		content "The cache stores a file once, then a record that points at it. A record key looks like devcentr.org / grammars / asciidoc / 1.2 / url. The first part is the provider: the site that publishes the asset, not the app that reads it. show prints the record. get writes the file bytes."
+
+		example "Show the example grammar role" "asset-cache show devcentr.org grammars asciidoc 1.2 url"
+		example "Store a file and print its hash" "asset-cache put blob examples/grammars/asciidoc/1.2/url"
+		example "Read help for one command" "asset-cache help show"
+	}
+
+	section "look" {
+		summary "Look up a record or its file"
+		content "show prints the key, where it was found, the hash, and the authority URL. The authority URL is the publisher. get writes the file to the terminal, or to --out. Add --app NAME to prefer that app's pin. Add --direct to skip the intermediary and ask the publisher."
+
+		example "Print the record" "asset-cache show devcentr.org grammars asciidoc 1.2 url"
+		example "Save the role file" "asset-cache get devcentr.org grammars asciidoc 1.2 url --out url.txt"
+		example "Skip the intermediary" "asset-cache show devcentr.org grammars asciidoc 1.2 url --direct"
+		example "Prefer an app pin" "asset-cache show devcentr.org grammars asciidoc 1.2 url --app my-editor"
+	}
+
+	section "store" {
+		summary "Store a blob, a record, or a pin"
+		content "put blob stores bytes in the shared pool. put record stores the catalog row for one role. The authority URL is required. The cache does not invent one and does not read grammar fields. pin stores a private override at local/<app>. A pin is never filled from the network, and other apps do not read it."
+
+		example "Store bytes" "asset-cache put blob examples/grammars/asciidoc/1.2/url"
+		example "Store the example record" "asset-cache put record devcentr.org grammars asciidoc 1.2 url --file examples/grammars/asciidoc/1.2/url --authority https://devcentr.org/.well-known/asset-cache/v1/records/grammars/asciidoc/1.2/url --media-type text/plain --meta spec=https://docs.asciidoctor.org/asciidoc/latest/ --meta referenceImplementation=https://github.com/asciidoctor/asciidoctor"
+		example "Pin a local file for one app" "asset-cache pin my-editor devcentr.org grammars asciidoc 1.2 url --file url.txt"
+	}
+
+	section "share" {
+		summary "Run a cache, or skip one"
+		content "serve stays in this window. It is an intermediary: on a miss it fetches the publisher, checks the hash, stores the copy, and serves it. The record still carries the publisher URL. Stop the process with Ctrl+C. There is no background daemon. --publish DOMAIN means this process is the authority for that domain only. Other domains stay cached copies. --direct on get or show skips the intermediary for that one lookup."
+
+		example "Listen as a cache" "asset-cache serve --listen 127.0.0.1:8787"
+		example "Also publish one domain" "asset-cache serve --listen 127.0.0.1:8787 --publish devcentr.org"
+		example "Ask the publisher directly" "asset-cache get devcentr.org grammars asciidoc 1.2 url --direct"
+	}
+
+	section "support" {
+		summary "Version, doctor, and exit codes"
+		content "version prints the version and the build id. doctor prints the store path, the intermediary, and how many blobs are stored. It does not print secrets. Exit 0 means the command worked. Exit 2 means the command line was wrong. Exit 3 means the record or blob was not found. Exit 4 means the network or the hash check failed. v1 does not prune, and get does not lock the whole store."
+
+		example "Print the version" "asset-cache version"
+		example "Print store paths" "asset-cache doctor"
+	}
+}
