@@ -76,3 +76,7 @@ The body is the bytes. The intermediary fetches them from the base of the author
 == Hop
 
 A library client tries the user store, then the optional system store, then the configured intermediary, then the publisher. The intermediary hop is omitted when no intermediary is set, or when the read is direct.
+
+== HTTPS
+
+Windows builds fetch `https://` publishers with WinHTTP. That path is not in the local test suite, which uses `http://`. Other builds speak HTTP. A local `asset-cache serve` process speaks HTTP. Put TLS in front of it when you need HTTPS on a non-Windows build.

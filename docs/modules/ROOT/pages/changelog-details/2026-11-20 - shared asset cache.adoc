@@ -17,7 +17,7 @@ The HTTP service answers blobs by hash and records by provider key. `GET /v1/ide
 
 The publish step holds one lock file per hash and renames a finished temp file into the pool. Readers of a finished blob take no lock. A different hash is not blocked. Record writes lock that record only. v1 has no prune, so there is no whole-store lock on the get path.
 
-The library and `asset-cache` use the same store. Help text lives in `help/help.sdl` and is rendered by prohelp. The DUB name `asset-cache` is recorded for code.dlang.org and is not published in this version. OS installers are not in this version.
+The library and `asset-cache` use the same store. Help text lives in `help/help.sdl` and is rendered by prohelp. The DUB name `asset-cache` is recorded for code.dlang.org and is not published in this version. OS installers are not in this version. Windows builds fetch `https://` publishers. Other builds speak HTTP, which is what the tests use.
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]

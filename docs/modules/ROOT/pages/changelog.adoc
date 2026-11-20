@@ -28,4 +28,5 @@ First version of the shared pull-through cache.
 * v1 does not prune, and get does not take a whole-store lock.
 * The DUB package name is `asset-cache` on code.dlang.org. This version is not submitted to the registry.
 * Installers (MSI, winget, Homebrew, deb, rpm) are not in this version. Build the command with `dub build --config=cli`.
+* Windows builds can fetch an `https://` publisher. Other builds speak HTTP. The tests use HTTP.
 * Detail: xref:changelog-details/2026-11-20 - shared asset cache.adoc[Shared pull-through cache].
