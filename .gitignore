@@ -1,0 +1,21 @@
+# allow-list
+*
+!*/
+!.gitignore
+!.gitattributes
+!.editorconfig
+!AGENTS.md
+!README.md
+!LICENSE
+!dub.sdl
+!.env.example
+!source/**/*.d
+!help/**/*.sdl
+!examples/**/*
+!CHANGELOG.adoc
+!docs/antora.yml
+!docs/**/*.adoc
+!docs/**/*.svg
+!docs/**/*.yml
+!.github/**/*.yml
+!tests/*.sh

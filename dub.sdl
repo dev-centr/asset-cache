@@ -1,0 +1,35 @@
+name "asset-cache"
+description "Shared pull-through cache for content-addressed blobs and provider catalog records."
+authors "Ryan Johnson"
+copyright "Copyright (c) 2026 Dev-Centr"
+license "MIT"
+homepage "https://github.com/dev-centr/asset-cache"
+
+// Registry: code.dlang.org, package name "asset-cache".
+// 0.1.0 is not submitted. Publish later with skill publish-to-dub.
+
+targetPath "bin"
+sourcePaths "source"
+importPaths "source"
+
+dependency "sdlang-d" version="~>0.10.6"
+
+libs "winhttp" platform="windows"
+
+configuration "library" {
+	targetType "library"
+	excludedSourceFiles "source/cli/main.d"
+}
+
+configuration "unittest" {
+	targetType "library"
+	excludedSourceFiles "source/cli/main.d"
+}
+
+configuration "cli" {
+	targetType "executable"
+	targetName "asset-cache"
+	mainSourceFile "source/cli/main.d"
+	dependency "prohelp" version="~>0.2.4"
+	stringImportPaths "help"
+}

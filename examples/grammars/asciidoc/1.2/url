@@ -1,0 +1,9 @@
+role: url
+catalog: grammars
+name: asciidoc
+version: 1.2
+provider: devcentr.org
+
+This file is the url role of the AsciiDoc grammar package.
+A grammar client fetches it as one blob.
+The cache does not parse it.
