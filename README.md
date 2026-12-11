@@ -97,7 +97,7 @@ OS packages (MSI, winget, Homebrew, deb, rpm) are not in 0.1.0. There is no self
 ## Built With
 
 * Runtime: [D](https://dlang.org/) / [LDC](https://wiki.dlang.org/LDC)
-* Help text: [prohelp](https://github.com/openshellorg/prohelp)
+* Help text: [prohelp](https://github.com/FreeCLI/prohelp)
 * Docs: [AsciiDoc](https://asciidoc.org/)
 * Library registry name: [code.dlang.org](https://code.dlang.org) (`asset-cache`, not published in 0.1.0)
 
