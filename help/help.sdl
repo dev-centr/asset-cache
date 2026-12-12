@@ -1,6 +1,6 @@
 command "asset-cache" {
 	summary "Shared cache for files any native app can reuse"
-	description "One store keeps blobs by hash and catalog records by the publisher domain. The publisher is the authority. An intermediary, when you set one, only stores a copy. Pins under local/<app> stay on this machine and are not downloaded. First: asset-cache put blob examples/grammars/asciidoc/1.2/url (prints a sha256 hash). Then: asset-cache show devcentr.org grammars asciidoc 1.2 url (prints the key and the authority URL). More commands: asset-cache ?:start"
+	description "One store keeps blobs by hash and catalog records by the publisher domain. The publisher is the authority. An intermediary, when you set one, only stores a copy. Pins under local/<app> stay on this machine and are not downloaded. First: asset-cache put blob examples/grammars/asciidoc/1.2/url (prints a sha256 hash). Then: asset-cache show devcentr.org grammars asciidoc 1.2 url (prints the key and the authority URL). More commands: asset-cache help start"
 	homepage "https://github.com/dev-centr/asset-cache"
 	docs "https://github.com/dev-centr/asset-cache/blob/main/docs/modules/ROOT/pages/explanation/authority-and-intermediary.adoc"
 	issues "https://github.com/dev-centr/asset-cache/issues"
