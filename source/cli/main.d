@@ -7,7 +7,7 @@ import std.stdio : stderr, stdout, writeln;
 import std.string : indexOf, split;
 
 import prohelp.config : InterceptConfig;
-import prohelp.intercept : intercept;
+import prohelp.intercept : intercept, interceptHelp;
 
 import assetcache;
 
@@ -19,10 +19,12 @@ int main(string[] args) {
 		args = args[0 .. 1] ~ "--help" ~ args[2 .. $];
 	}
 	if (args.length < 2) {
-		intercept([args.length ? args[0] : "asset-cache", "?"], help);
+		intercept([args.length ? args[0] : "asset-cache", "-help"], help);
 		return 0;
 	}
-	if (intercept(args, help)) return 0;
+	auto helpResult = interceptHelp(args, help);
+	if (helpResult.consumed)
+		return helpResult.exitCode;
 
 	try {
 		auto parsed = parseArgs(args);
