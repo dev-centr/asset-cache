@@ -2,7 +2,7 @@ module assetcache.config;
 
 import std.path : buildPath;
 import std.process : environment;
-import sdlang : Tag, parseSource;
+import kdl : KdlDocument, KdlValueKind, parseKdl;
 
 import assetcache.about;
 import assetcache.store;
@@ -44,25 +44,25 @@ CacheConfig loadConfig(string storeRoot) {
 
 	CacheConfig cfg;
 	cfg.storeRoot = storeRoot;
-	auto path = buildPath(storeRoot, "config.sdl");
+	auto path = buildPath(storeRoot, "config.kdl");
 	if (!exists(path)) return applyEnv(cfg);
-	Tag root;
+	KdlDocument root;
 	try {
-		root = parseSource(readText(path));
+		root = parseKdl(readText(path));
 	} catch (Exception e) {
-		cfg.warnings ~= "Could not read config.sdl. Next: fix the file or move it aside. " ~ e.msg;
+		cfg.warnings ~= "Could not read config.kdl. Next: fix the file or move it aside. " ~ e.msg;
 		return applyEnv(cfg);
 	}
-	foreach (tag; root.tags) {
-		if (tag.name == "store" && tag.values.length) cfg.storeRoot = tag.values[0].get!string;
-		else if (tag.name == "systemStore" && tag.values.length) cfg.systemRoot = tag.values[0].get!string;
-		else if (tag.name == "intermediary" && tag.values.length) cfg.intermediary = tag.values[0].get!string;
-		else if (tag.name == "publish" && tag.values.length) cfg.publishes ~= tag.values[0].get!string;
-		else if (tag.name == "authorityOnly" && tag.values.length) cfg.authorityOnly = tag.values[0].get!bool;
-		else if (tag.name == "publisher" && tag.values.length >= 2) {
-			cfg.publishers[tag.values[0].get!string] = tag.values[1].get!string;
-		} else if (tag.name.length) {
-			cfg.warnings ~= "Unknown config key \"" ~ tag.name ~ "\". Next: remove it. Known keys are store, systemStore, intermediary, publish, publisher, and authorityOnly.";
+	foreach (node; root.nodes) {
+		if (node.name == "store" && node.arguments.length && node.arguments[0].kind == KdlValueKind.string_) cfg.storeRoot = node.arguments[0].asString;
+		else if (node.name == "systemStore" && node.arguments.length && node.arguments[0].kind == KdlValueKind.string_) cfg.systemRoot = node.arguments[0].asString;
+		else if (node.name == "intermediary" && node.arguments.length && node.arguments[0].kind == KdlValueKind.string_) cfg.intermediary = node.arguments[0].asString;
+		else if (node.name == "publish" && node.arguments.length && node.arguments[0].kind == KdlValueKind.string_) cfg.publishes ~= node.arguments[0].asString;
+		else if (node.name == "authorityOnly" && node.arguments.length && node.arguments[0].kind == KdlValueKind.bool_) cfg.authorityOnly = node.arguments[0].asBool;
+		else if (node.name == "publisher" && node.arguments.length >= 2 && node.arguments[0].kind == KdlValueKind.string_ && node.arguments[1].kind == KdlValueKind.string_) {
+			cfg.publishers[node.arguments[0].asString] = node.arguments[1].asString;
+		} else if (node.name.length) {
+			cfg.warnings ~= "Unknown config key \"" ~ node.name ~ "\". Next: remove it. Known keys are store, systemStore, intermediary, publish, publisher, and authorityOnly.";
 		}
 	}
 	return applyEnv(cfg);

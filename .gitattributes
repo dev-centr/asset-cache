@@ -2,6 +2,7 @@
 *.d text eol=lf
 *.adoc text eol=lf
 *.sdl text eol=lf
+*.kdl text eol=lf
 *.json text eol=lf
 *.md text eol=lf
 *.svg text eol=lf

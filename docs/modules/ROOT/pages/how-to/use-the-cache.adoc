@@ -74,7 +74,7 @@ The pin lives at `local/my-editor/...`. It is not downloaded, and another app do
 
 == Skip the intermediary
 
-If `config.sdl` sets `intermediary`, add `--direct` to ask the publisher instead:
+If `config.kdl` sets `intermediary`, add `--direct` to ask the publisher instead:
 
 [source,powershell]
 ----
@@ -94,9 +94,9 @@ The process stays in this window. Stop it with Ctrl+C. It is not a background se
 
 == Config file
 
-Optional file: `%LOCALAPPDATA%\dev-centr\asset-cache\config.sdl`
+Optional file: `%LOCALAPPDATA%\dev-centr\asset-cache\config.kdl`
 
-[source,sdl]
+[source,kdl]
 ----
 systemStore "D:\\cache\\asset-cache-system"
 intermediary "http://127.0.0.1:8787"

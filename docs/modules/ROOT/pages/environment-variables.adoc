@@ -8,7 +8,7 @@
 :page-keywords: environment variables, asset cache
 :page-diataxis: reference
 
-Developers can point the command at a store or an intermediary without editing `config.sdl`. These are names only. Do not commit values.
+Developers can point the command at a store or an intermediary without editing `config.kdl`. These are names only. Do not commit values.
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]

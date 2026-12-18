@@ -3,7 +3,7 @@
 Shared pull-through cache: one blob pool, provider records, and `local/<app>` pins.
 
 * Protocol and store: `source/assetcache/`
-* Command: `source/cli/main.d` and `help/help.sdl`
+* Command: `source/cli/main.d` and `help/help.kdl`
 * Example grammar role: `examples/grammars/asciidoc/1.2/url`
 * Docs: `docs/modules/ROOT/pages/`
 

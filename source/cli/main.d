@@ -11,10 +11,10 @@ import prohelp.intercept : intercept, interceptHelp;
 
 import assetcache;
 
-enum helpText = import("help.sdl");
+enum helpText = import("help.kdl");
 
 int main(string[] args) {
-	auto help = InterceptConfig.fromContent(helpText, "help.sdl");
+	auto help = InterceptConfig.fromContent(helpText, "help.kdl");
 	if (args.length >= 2 && (args[1] == "-help" || args[1] == "--h")) {
 		args = args[0 .. 1] ~ "--help" ~ args[2 .. $];
 	}

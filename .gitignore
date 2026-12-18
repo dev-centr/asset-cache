@@ -10,7 +10,7 @@
 !dub.sdl
 !.env.example
 !source/**/*.d
-!help/**/*.sdl
+!help/**/*.kdl
 !examples/**/*
 !CHANGELOG.adoc
 !docs/antora.yml
