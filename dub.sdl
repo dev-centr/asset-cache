@@ -30,6 +30,6 @@ configuration "cli" {
 	targetType "executable"
 	targetName "asset-cache"
 	mainSourceFile "source/cli/main.d"
-	dependency "prohelp" version="~>0.7.0"
+	dependency "prohelp" version="~>0.8.0"
 	stringImportPaths "help"
 }

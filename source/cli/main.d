@@ -18,10 +18,6 @@ int main(string[] args) {
 	if (args.length >= 2 && (args[1] == "-help" || args[1] == "--h")) {
 		args = args[0 .. 1] ~ "--help" ~ args[2 .. $];
 	}
-	if (args.length < 2) {
-		intercept([args.length ? args[0] : "asset-cache", "-help"], help);
-		return 0;
-	}
 	auto helpResult = interceptHelp(args, help);
 	if (helpResult.consumed)
 		return helpResult.exitCode;
