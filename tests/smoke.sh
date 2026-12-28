@@ -6,8 +6,8 @@ if [[ -f ./bin/asset-cache.exe ]]; then
   bin="./bin/asset-cache.exe"
 fi
 "$bin" version | grep -q "asset-cache 0.1.0"
-"$bin" --help | grep -q "authority"
-"$bin" --help | grep -q "put blob"
+"$bin" help all | grep -q "authority"
+"$bin" help all | grep -q "put blob"
 store="$(mktemp -d)"
 export ASSET_CACHE_STORE="$store"
 "$bin" put blob examples/grammars/asciidoc/1.2/url | grep -q "sha256:"

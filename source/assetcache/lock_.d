@@ -50,8 +50,12 @@ final class ExclusiveLock {
 				}
 			} else {
 				import core.sys.posix.fcntl : O_CREAT, O_RDWR, open;
-				import core.sys.posix.sys.file : LOCK_EX, LOCK_NB, flock;
 				import core.sys.posix.unistd : close;
+				import std.string : toStringz;
+
+				enum int LOCK_EX = 2;
+				enum int LOCK_NB = 4;
+				extern (C) int flock(int fd, int operation) nothrow @nogc;
 
 				auto fd = open(path.toStringz, O_RDWR | O_CREAT, 420);
 				if (fd >= 0) {
@@ -76,8 +80,10 @@ final class ExclusiveLock {
 			CloseHandle(handle);
 			handle = INVALID_HANDLE_VALUE;
 		} else {
-			import core.sys.posix.sys.file : LOCK_UN, flock;
 			import core.sys.posix.unistd : close;
+
+			enum int LOCK_UN = 8;
+			extern (C) int flock(int fd, int operation) nothrow @nogc;
 
 			flock(fd, LOCK_UN);
 			close(fd);
