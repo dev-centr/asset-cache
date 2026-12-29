@@ -4,6 +4,7 @@ command "asset-cache" {
     homepage "https://github.com/dev-centr/asset-cache"
     docs "https://github.com/dev-centr/asset-cache/blob/main/docs/modules/ROOT/pages/explanation/authority-and-intermediary.adoc"
     issues "https://github.com/dev-centr/asset-cache/issues"
+    background "#0D1514"
     topic "start" {
         summary "Try this first"
         inline #true
