@@ -4,7 +4,7 @@
 :page-usage-context: Timeline of asset-cache releases
 :page-orig-author: Ryan Johnson
 :page-last-author: name=Ryan Johnson; harness=Cursor; model=grok-4.7
-:page-last-edited: 2026-11-20
+:page-last-edited: 2027-01-01
 
 ifndef::page-context-active[]
 [.page-context.page-context-lead]
@@ -15,6 +15,13 @@ Latest contributor:: {page-last-author}
 Last updated:: {page-last-edited}
 ****
 endif::[]
+
+== 2027-01-01
+
+=== File-manager launch notice
+
+* Starting `asset-cache` from a file manager shows a notice window with the command output.
+* `serve` keeps running after the notice is closed.
 
 == 2026-11-20
 

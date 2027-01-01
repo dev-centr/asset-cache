@@ -10,10 +10,22 @@ import prohelp.config : InterceptConfig;
 import prohelp.intercept : intercept, interceptHelp;
 
 import assetcache;
+import dui.cli_launch : CliLaunchSpec;
+import dui.window.cli_launch_window : runCliWithLaunchWindow, runServiceWithLaunchWindow;
+import tgc.gcobj;
 
 enum helpText = import("help.kdl");
 
 int main(string[] args) {
+	CliLaunchSpec spec;
+	spec.toolName = "Asset Cache";
+	bool serving = args.length >= 2 && (args[1] == "serve" || args[1] == "listen");
+	if (serving)
+		return runServiceWithLaunchWindow(spec, () => runAssetCacheCli(args));
+	return runCliWithLaunchWindow(spec, () => runAssetCacheCli(args));
+}
+
+int runAssetCacheCli(string[] args) {
 	auto help = InterceptConfig.fromContent(helpText, "help.kdl");
 	if (args.length >= 2 && (args[1] == "-help" || args[1] == "--h")) {
 		args = args[0 .. 1] ~ "--help" ~ args[2 .. $];
