@@ -22,6 +22,7 @@ endif::[]
 
 * Starting `asset-cache` from a file manager shows a notice window with the command output.
 * `serve` keeps running after the notice is closed.
+* The notice stays open after the command exits, with the captured output still readable.
 
 == 2026-11-20
 
